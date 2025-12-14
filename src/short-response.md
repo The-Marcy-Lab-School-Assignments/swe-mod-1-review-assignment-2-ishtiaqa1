@@ -26,14 +26,14 @@ Part B: How would you modify the code so that reassigning `playlist2.songCount` 
 
 ### Response 1
 
-Your response...
+The **console** will **print** `15`. This is because `objects` in **JavaScript** are **reference** types, meaning `playlist2` is assigned a **reference** to the same object as `playlist1`, not a copy. When `playlist2.songCount` is assigned `15`, it changes the original `object` that both **variables** point to. To prevent this, we need to create a **shallow copy** of the `object` using the **spread operator** which would be `{...playlist1}`.
 
 **Corrected Code:**
 
 ```js
 // fix this!
 const playlist1 = { name: "My Favorites", songCount: 10 };
-const playlist2 = playlist1;
+const playlist2 = {...playlist1};
 playlist2.songCount = 15;
 console.log(playlist1.songCount);
 ```
@@ -53,14 +53,17 @@ const students = [
 
 For each task below, identify which array method (forEach, filter, map, find, or reduce) you would use.
 
-1. You need to get an array containing only students who scored above 85.
+1. You need to get an array containing only students who scored above 85. 
 2. You need to find the student named "Destiny" and update their grade to 90.
 3. You need to calculate the average grade of all students.
 4. You need to create an array of strings in the format: "Maya: 92"
 
 ### Response 2
 
-Your response...
+1. `filter` because this `return`s a new `array` containing only elements that pass the test **callback function**, making it ideal for getting students who scored above 85.
+2. `find` because it `return`s the first element that matches the condition, allowing you to locate `Destiny`'s `object` and update it.
+3. `reduce` because it accumulates values into a single result.
+4. `map` because it transforms each element in an `array` and `return`s a new `array` of the same length.
 
 ---
 
@@ -82,7 +85,8 @@ console.log(upperCaseLetters);
 
 ### Response 3
 
-Your response...
+The **error** happens because `capitalize()` is being called immediately with parentheses, which executes the **function** and returns `undefined` since `capitalize()` expects a `string` **argument** but receives none. The `map` method then tries to use `undefined` as a **function**, causing the `TypeError`.
+To fix this we'd have to remove the parentheses so that the **function** reference is passed to `map` instead of the **function**'s `return` value. We should always remember that **callback function**s in **array methods**  should be passed as references unless we're using an arrow **function**.
 
 ---
 
@@ -111,4 +115,4 @@ const grandTotal = orders.reduce((sum, order) => {
 
 ### Response 4
 
-Your response...
+`grandTotal` will equal `135`. The `0` is the initial value for the **accumulator** `sum`. It's important because it sets the starting point, without it, `reduce` would use the first `array` element as the initial value, which could cause errors if the `array` is empty or lead to unexpected results if you need a specific starting value.
